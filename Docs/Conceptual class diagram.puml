@@ -1,0 +1,57 @@
+@startuml Conceptual Class Diagram
+
+skinparam componentStyle uml2
+skinparam handwritten false
+skinparam titleFontSize 20
+skinparam defaultFontName Arial
+
+title Conceptual Class Diagram for Student Attendance Management System
+
+' Domain concepts
+abstract class Person <<Abstract>> {
+    - firstName
+    - lastName
+    - email
+}
+
+class Student {
+    - registrationNumber
+}
+
+class Instructor {
+    - employeeId
+}
+
+class Course {
+    - courseCode
+    - courseName
+}
+
+class CourseSession {
+    - venue
+    - sessionDate
+    - startTime
+}
+
+class Attendance {
+    - status: AttendanceStatus
+}
+
+enum AttendanceStatus {
+    PRESENT
+    ABSENT
+}
+
+' Relationships
+Person <|-- Student
+Person <|-- Instructor
+Course "1" *-- "1..*" CourseSession : has
+CourseSession "1" *-- "0..*" Attendance : records
+Student "1" -- "0..*" Attendance : has
+Student "0..*" -- "0..*" Course : enrolls in
+Instructor "1" -- "0..*" Course : teaches
+Attendance --> AttendanceStatus : has status
+
+
+
+@enduml

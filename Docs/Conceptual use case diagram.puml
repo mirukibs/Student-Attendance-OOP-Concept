@@ -1,0 +1,32 @@
+@startuml Conceptual Use Case Diagram
+
+skinparam componentStyle uml2
+skinparam handwritten false
+skinparam titleFontSize 20
+skinparam defaultFontName Arial
+skinparam actorStyle awesome
+left to right direction
+
+title Conceptual Use Case Diagram for Student Attendance Management System
+
+actor Instructor as I
+
+package "Student Attendance Management System" {
+    usecase "Enroll student" as UC1
+    usecase "Register course" as UC2
+    usecase "Create course session" as UC3
+    usecase "Record attendance" as UC4
+    usecase "View course students" as UC5
+    usecase "View student attendance history" as UC6
+    usecase "View student attendance percentage" as UC7
+}
+
+I --> (UC1)
+I --> (UC2)
+I --> (UC3)
+I --> (UC4)
+I --> (UC5)
+I --> (UC6)
+I --> (UC7)
+
+@enduml
