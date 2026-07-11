@@ -1,0 +1,212 @@
+@startuml Detailed Class Diagram
+
+skinparam componentStyle uml2
+skinparam handwritten false
+skinparam titleFontSize 20
+skinparam defaultFontName Arial
+
+title Detailed Class Diagram for Student Attendance Management System
+
+'==========================
+' Domain Classes
+'==========================
+
+abstract class Person <<Abstract>> {
+    - firstName: String
+    - lastName: String
+    - email: String
+    --
+    + getFullName(): String
+    + {abstract} displayInformation(): void
+}
+
+class Student {
+    - registrationNumber: String
+    --
+    + Student(firstName: String,
+              lastName: String,
+              email: String,
+              registrationNumber: String)
+
+    + displayInformation(): void
+    + getRegistrationNumber(): String
+    + calculateAttendancePercentage(course: Course): double
+}
+
+class Instructor {
+    - employeeId: String
+    --
+    + Instructor(firstName: String,
+                 lastName: String,
+                 email: String,
+                 employeeId: String)
+
+    + displayInformation(): void
+    + getEmployeeId(): String
+}
+
+class Course {
+    - courseCode: String
+    - courseName: String
+    - students: List<Student>
+    - courseSessions: List<CourseSession>
+    --
+    + Course(courseCode: String,
+             courseName: String)
+
+    + getCourseCode(): String
+    + getCourseName(): String
+
+    + createCourseSession(
+        venue: String,
+        sessionDate: LocalDate,
+        startTime: LocalTime
+      ): CourseSession
+
+    + getCourseSessions(): List<CourseSession>
+
+    + enrollStudent(student: Student): void
+    + enrollStudent(registrationNumber: String): void
+
+    + removeStudent(student: Student): void
+
+    + getStudents(): List<Student>
+}
+
+class CourseSession {
+    - venue: String
+    - sessionDate: LocalDate
+    - startTime: LocalTime
+    - course: Course
+    - attendanceEntries: List<Attendance>
+    --
+    + CourseSession(
+        course: Course,
+        venue: String,
+        sessionDate: LocalDate,
+        startTime: LocalTime
+      )
+
+    + getVenue(): String
+    + getSessionDate(): LocalDate
+    + getStartTime(): LocalTime
+
+    + getAttendanceEntries(): List<Attendance>
+
+    + recordAttendance(
+        student: Student,
+        status: AttendanceStatus
+      ): void
+}
+
+class Attendance {
+    - status: AttendanceStatus
+    - student: Student
+    - courseSession: CourseSession
+    --
+    + Attendance(
+        student: Student,
+        courseSession: CourseSession,
+        status: AttendanceStatus
+      )
+
+    + getStatus(): AttendanceStatus
+    + setStatus(status: AttendanceStatus): void
+
+    + getStudent(): Student
+    + getCourseSession(): CourseSession
+}
+
+enum AttendanceStatus {
+    PRESENT
+    ABSENT
+}
+
+'==========================
+' Relationships
+'==========================
+
+Person <|-- Student
+Person <|-- Instructor
+
+Instructor "1" -- "0..*" Course : teaches
+
+Student "0..*" --o "0..*" Course : enrolls in
+
+Course "1" *-- "1..*" CourseSession : contains
+
+CourseSession "1" *-- "0..*" Attendance : records
+
+Attendance "0..*" --> "1" Student
+
+Attendance --> AttendanceStatus
+
+'==========================
+' Business Rules
+'==========================
+
+note right of CourseSession
+
+Business Rules
+
+1. Attendance may only be recorded
+   for students enrolled in
+   this CourseSession's course.
+
+2. A student may have only ONE
+   attendance record for a
+   CourseSession.
+
+3. recordAttendance()
+   should reject duplicate
+   attendance entries.
+
+end note
+
+note right of Student
+
+Attendance percentage is calculated as
+
+(Number of PRESENT records
+ for the specified Course) / (Total Course Sessions
+ for that Course) × 100
+
+end note
+
+note bottom of Course
+
+Implementation Notes
+
+• createCourseSession()
+  should instantiate a new
+  CourseSession.
+
+• Newly created sessions
+  should automatically be
+  added to courseSessions.
+
+• enrollStudent(String)
+  should locate an existing
+  Student using the supplied
+  registration number.
+
+• The system assumes students
+  already exist before
+  enrollment.
+
+end note
+
+note bottom of Attendance
+
+Each Attendance object
+represents exactly one student's
+attendance for exactly one
+CourseSession.
+
+Attendance objects are created
+only through
+CourseSession.recordAttendance().
+
+end note
+
+@enduml

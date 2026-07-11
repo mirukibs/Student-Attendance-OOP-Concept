@@ -1,6 +1,6 @@
-# Step 1 - Requirements Engineering and Domain Discovery
+# Step 1 – Requirements Engineering: What problem are we solving?
 
-## Context
+## Objectives
 - Understanding the project domain
 - Setting up the project scope
 

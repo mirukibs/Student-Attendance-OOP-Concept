@@ -1,11 +1,11 @@
-# Step 2 - System Modelling
+# Step 2 - System Modelling: What does the problem domain look like?
 
-## Context
+## Objectives
 - Model the domain using natural language
 - Translate natural language into UML diagrams
 
 ## Notes
-Use cases:
+**Use cases:**
 - Actor: Instructor
 	1. Enroll student
 	2. Record attendance
@@ -17,7 +17,7 @@ Use cases:
 
 ![Conceptual Use Case Diagram](<../out/Docs/Conceptual use case diagram/Conceptual Use Case Diagram.svg>)
 
-Use case flow:
+**Use case flow:**
 1. Record attendance
     1. Instructor selects a course
     2. System displays available course session
@@ -65,7 +65,7 @@ Use case flow:
     3. System calculates the student's attendance percentage.
     4. System displays the attendance percentage.
 
-Entities:
+**Entities:**
 1. Person (abstract):
     - first_name
     - last_name
@@ -87,7 +87,7 @@ Entities:
     - Present
     - Absent
 
-Entity relationships:
+**Entity relationships:**
 1. Student --- Course : Many-to-Many
 2. Course --- Course_Session : One-to-Many
 3. Course_Session --- Attendance : One-to-Many
