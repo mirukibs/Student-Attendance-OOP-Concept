@@ -7,7 +7,8 @@
 ## Notes
 **Use cases:**
 - Actor: Instructor
-	1. Enroll student
+	1. Register instructor profile
+	2. Enroll student
 	2. Record attendance
 	3. View student attendance history
 	4. Register course
@@ -18,7 +19,11 @@
 ![Conceptual Use Case Diagram](<../out/Docs/Conceptual use case diagram/Conceptual Use Case Diagram.svg>)
 
 **Use case flow:**
-1. Record attendance
+1. Register instructor profile
+    1. System prompts the user to register as an instructor on startup.
+    2. Instructor inputs their employee ID, first name, last name, and email.
+    3. System records the instructor profile and proceeds to the main menu.
+2. Record attendance
     1. Instructor selects a course
     2. System displays available course session
     3. Instructor selects a course session

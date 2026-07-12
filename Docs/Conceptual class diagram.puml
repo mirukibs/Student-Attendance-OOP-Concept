@@ -25,6 +25,7 @@ class Instructor {
 class Course {
     - courseCode
     - courseName
+    - instructor
 }
 
 class CourseSession {

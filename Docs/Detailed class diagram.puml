@@ -48,14 +48,22 @@ class Instructor {
 class Course {
     - courseCode: String
     - courseName: String
+    - instructor: Instructor
     - students: List<Student>
     - courseSessions: List<CourseSession>
     --
     + Course(courseCode: String,
-             courseName: String)
+             courseName: String,
+             instructor: Instructor)
 
     + getCourseCode(): String
     + getCourseName(): String
+    + getInstructor(): Instructor
+
+    + createCourseSession(
+        sessionDate: LocalDate,
+        startTime: LocalTime
+      ): CourseSession
 
     + createCourseSession(
         venue: String,
@@ -66,7 +74,6 @@ class Course {
     + getCourseSessions(): List<CourseSession>
 
     + enrollStudent(student: Student): void
-    + enrollStudent(registrationNumber: String): void
 
     + removeStudent(student: Student): void
 
@@ -80,6 +87,12 @@ class CourseSession {
     - course: Course
     - attendanceEntries: List<Attendance>
     --
+    + CourseSession(
+        course: Course,
+        sessionDate: LocalDate,
+        startTime: LocalTime
+      )
+
     + CourseSession(
         course: Course,
         venue: String,
@@ -177,18 +190,18 @@ note bottom of Course
 
 Implementation Notes
 
+• The system prompts the user to
+  register an Instructor profile
+  on startup.
+
 • createCourseSession()
-  should instantiate a new
-  CourseSession.
+  is overloaded to allow
+  creating a session with or
+  without a venue.
 
 • Newly created sessions
   should automatically be
   added to courseSessions.
-
-• enrollStudent(String)
-  should locate an existing
-  Student using the supplied
-  registration number.
 
 • The system assumes students
   already exist before

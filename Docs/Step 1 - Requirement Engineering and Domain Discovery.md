@@ -27,6 +27,7 @@ Domain description and business rules:
     - A student cannot have attendance recorded for a course they are not enrolled in.
 3. Instructor - Entity
     - An instructor **teaches one or more courses.**
+    - The program user acts as the instructor and must register their profile on startup.
     - Only the instructor assigned to a course may record attendance for that course.
 4. Course - Entity
     - A course is **taught by one instructor** and **has many enrolled students.**

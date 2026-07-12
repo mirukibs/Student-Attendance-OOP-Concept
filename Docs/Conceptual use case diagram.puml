@@ -12,6 +12,7 @@ title Conceptual Use Case Diagram for Student Attendance Management System
 actor Instructor as I
 
 package "Student Attendance Management System" {
+    usecase "Register instructor profile" as UC0
     usecase "Enroll student" as UC1
     usecase "Register course" as UC2
     usecase "Create course session" as UC3
@@ -21,6 +22,7 @@ package "Student Attendance Management System" {
     usecase "View student attendance percentage" as UC7
 }
 
+I --> (UC0)
 I --> (UC1)
 I --> (UC2)
 I --> (UC3)

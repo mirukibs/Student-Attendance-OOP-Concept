@@ -48,7 +48,7 @@ All attributes are private and accessed through public methods, preserving objec
 
 #### Method Overloading
 
-The `Course` class overloads the `enrollStudent()` method to support enrollment using either a `Student` object or a student's registration number.
+The `Course` class overloads the `createCourseSession()` method to allow creating a session with a specified venue or with a default "TBD" venue. The `CourseSession` constructor is identically overloaded to support this.
 
 #### Composition
 
@@ -116,6 +116,7 @@ During implementation:
 * `CourseSession.recordAttendance()` validates business rules before creating attendance records.
 * Attendance percentage is computed dynamically from attendance records rather than stored.
 * Students are assumed to exist before enrollment; therefore, student registration is outside the system scope.
+* The system starts by prompting the user to register their `Instructor` profile, which is then assigned to all subsequently registered courses.
 
 ---
 
