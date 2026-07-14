@@ -20,6 +20,9 @@ public class Menu {
     private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd");
     private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("HH:mm");
 
+    // Menu holds the live in-memory state for the session: the shared
+    // scanner, the instructor running the system, all seeded students,
+
     public Menu(Scanner scanner, Instructor instructor, List<Student> allStudents) {
         this.scanner = scanner;
         this.instructor = instructor;
@@ -27,6 +30,8 @@ public class Menu {
         this.courses = new ArrayList<>();
     }
 
+    // Main application loop. Keeps showing the menu and dispatching to
+    // the matching handler until the user chooses to exit (0).
     public void run() {
         boolean running = true;
         while (running) {
@@ -66,8 +71,9 @@ public class Menu {
         scanner.close();
     }
 
+    // Prints the menu options shown on every loop iteration.
     private void printMainMenu() {
-        System.out.println("\n--- Student Attendance Management System ---");
+        System.out.println("\n Student Attendance Management System ");
         System.out.println("1. Register a new Course");
         System.out.println("2. View all Courses");
         System.out.println("3. Enroll Student in a Course");
@@ -265,7 +271,7 @@ public class Menu {
 
     private Student findStudentByRegNumber(String regNumber) {
         for (Student student : allStudents) {
-            if (student.getRegistrationNumber().equalsIgnoreCase(regNumber)) {
+            if (student.getRegistrationNumber().trim().equalsIgnoreCase(regNumber.trim())) {
                 return student;
             }
         }
@@ -274,7 +280,7 @@ public class Menu {
 
     private Student findStudentInCourse(Course course, String regNumber) {
         for (Student student : course.getStudents()) {
-            if (student.getRegistrationNumber().equalsIgnoreCase(regNumber)) {
+            if (student.getRegistrationNumber().trim().equalsIgnoreCase(regNumber.trim())) {
                 return student;
             }
         }

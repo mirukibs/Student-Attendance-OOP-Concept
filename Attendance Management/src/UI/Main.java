@@ -28,17 +28,22 @@ public class Main {
         menu.run();
     }
 
+    // Small helper so every prompt in main() follows the same
+    // print-then-read pattern instead of repeating it inline.
     private static String prompt(Scanner scanner, String message) {
         System.out.print(message);
         return scanner.nextLine();
     }
 
+    // Student names and registration numbers are hardcoded (mock data,
+    // no registration menu in this system).
+
     private static List<Student> seedStudents() {
         List<Student> students = new ArrayList<>();
-        students.add(new Student("John", "Mwakalinga", "john.mwakalinga@ifm.ac.tz", "2024-CS-001"));
-        students.add(new Student("Aisha", "Juma", "aisha.juma@ifm.ac.tz", "2024-CS-002"));
-        students.add(new Student("Peter", "Massawe", "peter.massawe@ifm.ac.tz", "2024-CS-003"));
-        students.add(new Student("Grace", "Mushi", "grace.mushi@ifm.ac.tz", "2024-CS-004"));
+        students.add(new Student("John", "Mwakalinga", "john.mwakalinga@ifm.ac.tz", "IMC/BCS/2422674"));
+        students.add(new Student("Aisha", "Juma", "aisha.juma@ifm.ac.tz", "IMC/BCS/2321564"));
+        students.add(new Student("Peter", "Massawe", "peter.massawe@ifm.ac.tz", "IMC/BCS/2412765"));
+        students.add(new Student("Grace", "Mushi", "grace.mushi@ifm.ac.tz", "IMC/BCS/2435678"));
         return students;
     }
 }
