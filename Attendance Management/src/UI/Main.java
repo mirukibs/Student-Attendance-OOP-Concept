@@ -12,15 +12,19 @@ public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        System.out.println("Welcome! Please register your Instructor profile.");
+        System.out.println("=====================================================");
+        System.out.println("  Welcome to the Student Attendance Management System");
+        System.out.println("=====================================================\n");
+        System.out.println("Please register your Instructor profile to begin.");
         String firstName = prompt(scanner, "Enter First Name: ");
         String lastName = prompt(scanner, "Enter Last Name: ");
         String employeeId = prompt(scanner, "Enter Employee ID: ");
         String email = firstName.toLowerCase() + "." + lastName.toLowerCase() + "@ifm.ac.tz";
 
         Instructor instructor = new Instructor(firstName, lastName, email, employeeId);
-        System.out.println("Instructor profile registered:");
+        System.out.println("\n[SUCCESS] Instructor profile registered:");
         instructor.displayInformation();
+        System.out.println();
 
         List<Student> seededStudents = seedStudents();
 
@@ -40,10 +44,10 @@ public class Main {
 
     private static List<Student> seedStudents() {
         List<Student> students = new ArrayList<>();
-        students.add(new Student("John", "Mwakalinga", "john.mwakalinga@ifm.ac.tz", "IMC/BCS/2422674"));
-        students.add(new Student("Aisha", "Juma", "aisha.juma@ifm.ac.tz", "IMC/BCS/2321564"));
-        students.add(new Student("Peter", "Massawe", "peter.massawe@ifm.ac.tz", "IMC/BCS/2412765"));
-        students.add(new Student("Grace", "Mushi", "grace.mushi@ifm.ac.tz", "IMC/BCS/2435678"));
+        students.add(new Student("John", "Mwakalinga", "john.mwakalinga@student.ifm.ac.tz", "IMC/BCS/2422674"));
+        students.add(new Student("Aisha", "Juma", "aisha.juma@student.ifm.ac.tz", "IMC/BCS/2321564"));
+        students.add(new Student("Peter", "Massawe", "peter.massawe@student.ifm.ac.tz", "IMC/BCS/2412765"));
+        students.add(new Student("Grace", "Mushi", "grace.mushi@student.ifm.ac.tz", "IMC/BCS/2435678"));
         return students;
     }
 }

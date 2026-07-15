@@ -61,19 +61,22 @@ public class Menu {
                     viewStudentAttendanceHistory();
                     break;
                 case 0:
-                    System.out.println("Exiting system. Goodbye!");
+                    System.out.println("\nExiting system. Goodbye!");
                     running = false;
-                    break;
+                    continue; // Skip the pause
                 default:
-                    System.out.println("Invalid option, please try again.");
+                    System.out.println("\n[ERROR] Invalid option, please try again.");
             }
+            pause();
         }
         scanner.close();
     }
 
     // Prints the menu options shown on every loop iteration.
     private void printMainMenu() {
-        System.out.println("\n Student Attendance Management System ");
+        System.out.println("\n========================================");
+        System.out.println("               MAIN MENU                ");
+        System.out.println("========================================");
         System.out.println("1. Register a new Course");
         System.out.println("2. View all Courses");
         System.out.println("3. Enroll Student in a Course");
@@ -82,21 +85,24 @@ public class Menu {
         System.out.println("6. View Course Students");
         System.out.println("7. View Student Attendance History");
         System.out.println("0. Exit");
+        System.out.println("----------------------------------------");
     }
 
     // 1. Register a new Course
 
     private void registerCourse() {
+        System.out.println("\n--- Register a New Course ---");
         String courseCode = readLine("Enter Course Code: ");
         String courseName = readLine("Enter Course Name: ");
         Course course = new Course(courseCode, courseName, instructor);
         courses.add(course);
-        System.out.println("Course successfully registered.");
+        System.out.println("\n[SUCCESS] Course successfully registered.");
     }
 
     // 2. View all Courses
 
     private void viewAllCourses() {
+        System.out.println("\n--- All Registered Courses ---");
         if (courses.isEmpty()) {
             System.out.println("No courses registered yet.");
             return;
@@ -109,6 +115,7 @@ public class Menu {
     // 3. Enroll Student in a Course
 
     private void enrollStudentInCourse() {
+        System.out.println("\n--- Enroll Student in a Course ---");
         Course course = selectCourseByCode();
         if (course == null)
             return;
@@ -121,12 +128,13 @@ public class Menu {
         }
 
         course.enrollStudent(student);
-        System.out.println("Student enrolled successfully.");
+        System.out.println("\n[SUCCESS] Student enrolled successfully.");
     }
 
     // 4. Create a Course Session
 
     private void createCourseSession() {
+        System.out.println("\n--- Create a Course Session ---");
         Course course = selectCourseByCode();
         if (course == null)
             return;
@@ -146,12 +154,13 @@ public class Menu {
         } else {
             course.createCourseSession(venue, date, time); // overload with venue
         }
-        System.out.println("Session created successfully.");
+        System.out.println("\n[SUCCESS] Session created successfully.");
     }
 
     // 5. Record Attendance for a Session
 
     private void recordAttendanceForSession() {
+        System.out.println("\n--- Record Attendance ---");
         Course course = selectCourseByCode();
         if (course == null)
             return;
@@ -172,12 +181,13 @@ public class Menu {
                     : AttendanceStatus.ABSENT;
             session.recordAttendance(student, status);
         }
-        System.out.println("Attendance recorded successfully.");
+        System.out.println("\n[SUCCESS] Attendance recorded successfully.");
     }
 
     // 6. View Course Students
 
     private void viewCourseStudents() {
+        System.out.println("\n--- View Enrolled Students ---");
         Course course = selectCourseByCode();
         if (course == null)
             return;
@@ -194,6 +204,7 @@ public class Menu {
     // 7. View Student Attendance History
 
     private void viewStudentAttendanceHistory() {
+        System.out.println("\n--- View Student Attendance History ---");
         Course course = selectCourseByCode();
         if (course == null)
             return;
@@ -238,7 +249,13 @@ public class Menu {
             System.out.println("No courses registered yet.");
             return null;
         }
-        viewAllCourses();
+        
+        System.out.println("Available Courses:");
+        for (Course course : courses) {
+            System.out.println(" - " + course.getCourseCode() + ": " + course.getCourseName());
+        }
+        System.out.println();
+        
         String code = readLine("Enter Course Code to select: ");
         for (Course course : courses) {
             if (course.getCourseCode().equalsIgnoreCase(code)) {
@@ -288,6 +305,11 @@ public class Menu {
     }
 
     // Input helpers
+
+    private void pause() {
+        System.out.print("\nPress Enter to return to the main menu...");
+        scanner.nextLine();
+    }
 
     private String readLine(String prompt) {
         System.out.print(prompt);
