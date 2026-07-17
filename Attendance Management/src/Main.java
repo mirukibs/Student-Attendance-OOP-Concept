@@ -1,7 +1,6 @@
-package UI;
-
 import Models.Instructor;
 import Models.Student;
+import UI.Menu;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -6,16 +6,16 @@ This repository contains the design artifacts and implementation setup for the *
 
 The project is divided into two main sections: 
 
-1. **`Docs/`**: Contains the full lifecycle of the software design, fulfilling Part I of the assignment.
+1. **`Docs/`**: Contains the full lifecycle of the software design.
    * `Step 1 - Requirement Engineering and Domain Discovery.md`: System objectives, domain rules, and scope.
    * `Step 2 - System Modelling.md`: Use cases and natural language models.
    * `Step 3 - Object-Oriented Design.md`: OOP principles (Encapsulation, Inheritance, Polymorphism, etc.) and responsibility assignment.
    * `Step 4 - Implementation Guidelines.md`: The exact blueprint for the Java implementation, including Dependency Chains, Object Lifecycle, and UI flow.
    * `*.puml`: PlantUML source files for conceptual and detailed class/use-case diagrams.
 
-2. **`Attendance Management/`**: The Java source code directory (Part II of the assignment).
+2. **`Attendance Management/`**: The Java source code directory.
    * Developed using standard Java and the `Scanner` class for interactive CLI inputs.
-   * `src/`: Contains the Java source files (`Models`, `UI`, and `App.java` entry point).
+   * `src/`: Contains the Java source files (`Models`, `UI`, and `Main.java` entry point).
 
 ## 🚀 Getting Started
 
@@ -25,8 +25,8 @@ The project is divided into two main sections:
 
 ### Running the Application (VS Code)
 1. Open the folder `Attendance Management` in Visual Studio Code.
-2. Navigate to `src/App.java`.
-3. Click the **Run** button above the `main` method, or press `F5` to start debugging.
+2. Navigate to `src/Main.java`.
+3. Click the **Run** button above the `main` method, or press `F5` to start debugging, or *Right Click* to access the editor menu the click **Run Java**.
 4. Interact with the application via the integrated terminal.
 
 ### Running via Terminal
@@ -34,8 +34,8 @@ Alternatively, you can compile and run directly from the command line:
 
 ```bash
 cd "Attendance Management/src"
-javac App.java
-java App
+javac Models/* UI/* Main.java
+java Main.java
 ```
 
 ## 🧠 Object-Oriented Concepts Implemented
