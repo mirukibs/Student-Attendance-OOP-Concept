@@ -116,10 +116,16 @@ public class Menu {
 
     private void enrollStudentInCourse() {
         System.out.println("\n--- Enroll Student in a Course ---");
+        printAvailableStudents();
+        if (allStudents.isEmpty()) {
+            System.out.println("No students available for enrollment.");
+            return;
+        }
+
         Course course = selectCourseByCode();
         if (course == null)
             return;
-
+        
         String regNumber = readLine("Enter Student Registration Number to enroll: ");
         Student student = findStudentByRegNumber(regNumber);
         if (student == null) {
@@ -244,6 +250,17 @@ public class Menu {
 
     // Helpers
 
+    private void printAvailableStudents() {
+        System.out.println("Available Students:");
+        if (allStudents.isEmpty()) {
+            return;
+        }
+
+        for (Student student : allStudents) {
+            student.displayInformation();
+        }
+    }
+    
     private Course selectCourseByCode() {
         if (courses.isEmpty()) {
             System.out.println("No courses registered yet.");
