@@ -1,5 +1,6 @@
 import Models.Instructor;
 import Models.Student;
+import UI.DataStore;
 import UI.Menu;
 
 import java.util.ArrayList;
@@ -7,6 +8,8 @@ import java.util.List;
 import java.util.Scanner;
 
 public class Main {
+
+    private static final String STUDENT_DATA_FILE = "data/students.csv";
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
@@ -25,10 +28,18 @@ public class Main {
         instructor.displayInformation();
         System.out.println();
 
-        List<Student> seededStudents = seedStudents();
+        DataStore dataStore = new DataStore(STUDENT_DATA_FILE);
+        List<Student> students = dataStore.loadStudents();
+        if (students.isEmpty()) {
+            System.out.println("[INFO] No saved students found. Loading default student list.");
+            students = seedStudents();
+        }
 
-        Menu menu = new Menu(scanner, instructor, seededStudents);
+        Menu menu = new Menu(scanner, instructor, students);
         menu.run();
+
+        dataStore.saveStudents(students);
+        System.out.println("\n[SUCCESS] Student data saved to " + STUDENT_DATA_FILE + ".");
     }
 
     // Small helper so every prompt in main() follows the same

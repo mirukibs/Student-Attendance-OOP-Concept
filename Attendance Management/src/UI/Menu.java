@@ -46,18 +46,24 @@ public class Menu {
                     viewAllCourses();
                     break;
                 case 3:
-                    enrollStudentInCourse();
+                    registerStudent();
                     break;
                 case 4:
-                    createCourseSession();
+                    viewAllStudents();
                     break;
                 case 5:
-                    recordAttendanceForSession();
+                    enrollStudentInCourse();
                     break;
                 case 6:
-                    viewCourseStudents();
+                    createCourseSession();
                     break;
                 case 7:
+                    recordAttendanceForSession();
+                    break;
+                case 8:
+                    viewCourseStudents();
+                    break;
+                case 9:
                     viewStudentAttendanceHistory();
                     break;
                 case 0:
@@ -79,11 +85,13 @@ public class Menu {
         System.out.println("========================================");
         System.out.println("1. Register a new Course");
         System.out.println("2. View all Courses");
-        System.out.println("3. Enroll Student in a Course");
-        System.out.println("4. Create a Course Session");
-        System.out.println("5. Record Attendance for a Session");
-        System.out.println("6. View Course Students");
-        System.out.println("7. View Student Attendance History");
+        System.out.println("3. Register a new Student");
+        System.out.println("4. View all Students");
+        System.out.println("5. Enroll Student in a Course");
+        System.out.println("6. Create a Course Session");
+        System.out.println("7. Record Attendance for a Session");
+        System.out.println("8. View Course Students");
+        System.out.println("9. View Student Attendance History");
         System.out.println("0. Exit");
         System.out.println("----------------------------------------");
     }
@@ -112,7 +120,39 @@ public class Menu {
         }
     }
 
-    // 3. Enroll Student in a Course
+    // 3. Register a new Student
+
+    private void registerStudent() {
+        System.out.println("\n--- Register a New Student ---");
+        String firstName = readNonEmptyLine("Enter First Name: ");
+        String lastName = readNonEmptyLine("Enter Last Name: ");
+        String email = readNonEmptyLine("Enter Email: ");
+        String registrationNumber = readNonEmptyLine("Enter Registration Number: ");
+
+        if (findStudentByRegNumber(registrationNumber) != null) {
+            System.out.println("A student already exists with that registration number.");
+            return;
+        }
+
+        Student student = new Student(firstName, lastName, email, registrationNumber);
+        allStudents.add(student);
+        System.out.println("\n[SUCCESS] Student registered successfully.");
+    }
+
+    // 4. View all Students
+
+    private void viewAllStudents() {
+        System.out.println("\n--- All Registered Students ---");
+        if (allStudents.isEmpty()) {
+            System.out.println("No students registered yet.");
+            return;
+        }
+        for (Student student : allStudents) {
+            student.displayInformation();
+        }
+    }
+
+    // 5. Enroll Student in a Course
 
     private void enrollStudentInCourse() {
         System.out.println("\n--- Enroll Student in a Course ---");
@@ -125,7 +165,7 @@ public class Menu {
         Course course = selectCourseByCode();
         if (course == null)
             return;
-        
+
         String regNumber = readLine("Enter Student Registration Number to enroll: ");
         Student student = findStudentByRegNumber(regNumber);
         if (student == null) {
@@ -260,19 +300,19 @@ public class Menu {
             student.displayInformation();
         }
     }
-    
+
     private Course selectCourseByCode() {
         if (courses.isEmpty()) {
             System.out.println("No courses registered yet.");
             return null;
         }
-        
+
         System.out.println("Available Courses:");
         for (Course course : courses) {
             System.out.println(" - " + course.getCourseCode() + ": " + course.getCourseName());
         }
         System.out.println();
-        
+
         String code = readLine("Enter Course Code to select: ");
         for (Course course : courses) {
             if (course.getCourseCode().equalsIgnoreCase(code)) {
@@ -331,6 +371,15 @@ public class Menu {
     private String readLine(String prompt) {
         System.out.print(prompt);
         return scanner.nextLine();
+    }
+
+    private String readNonEmptyLine(String prompt) {
+        String input = readLine(prompt);
+        while (input == null || input.trim().isEmpty()) {
+            System.out.print("This field cannot be empty. ");
+            input = readLine(prompt);
+        }
+        return input.trim();
     }
 
     private int readInt(String prompt) {
